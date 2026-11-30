@@ -103,8 +103,9 @@ aside.panel{position:sticky;top:calc(16px + env(safe-area-inset-top,0px));backgr
 .name-row input{flex:1;min-width:0;font-weight:590;font-size:16px;letter-spacing:-.012em;color:var(--ink);border:1px solid transparent;border-radius:6px;background:transparent;padding:3px 6px;margin-left:-2px}
 .name-row input:hover{border-color:var(--border)}
 .name-row input:focus{border-color:var(--focus);background:var(--raise);outline:none}
-.name-row .pen{flex:none;height:28px;border:1px solid var(--hair-strong);background:var(--raise);border-radius:6px;padding:0 10px;font-size:12px;font-weight:510;color:var(--ink2)}
-.name-row .pen:hover{background:var(--raise-h);color:var(--ink)}
+.name-row .pen{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:0;background:transparent;border-radius:6px;padding:0;color:var(--muted)}
+.name-row .pen:hover{background:var(--raise);color:var(--ink)}
+.name-row .pen svg{width:14px;height:14px}
 .tab input.tab-edit{width:120px;height:22px;border:1px solid var(--focus);border-radius:5px;background:var(--raise);color:var(--ink);padding:0 6px;font-weight:510}
 .yrbox{margin-bottom:14px}
 .yr-h{font-size:12px;font-weight:590;color:var(--ink2);margin:0 0 2px}
@@ -773,7 +774,7 @@ label.check b{font-size:13px}
     inp.setAttribute("aria-label","Plan name"); inp.maxLength=40; inp.placeholder="e.g. Beach week, Joe’s wedding"; inp.value=o.name;
     inp.title="Click to rename";
     inp.oninput=()=>{ o.name=inp.value; save(); renderTabs(); };
-    const pen=el("button","pen","Rename"); pen.type="button"; pen.onclick=()=>{ inp.focus(); inp.select(); };
+    const pen=el("button","pen"); pen.type="button"; pen.title="Rename"; pen.setAttribute("aria-label","Rename plan"); pen.innerHTML='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.5l2 2L5 13H3v-2z"/><path d="M10 4l2 2"/></svg>'; pen.onclick=()=>{ inp.focus(); inp.select(); };
     nr.append(el("span","sw"), inp, pen); p.appendChild(nr);
 
     YEARS.forEach(y=>{
