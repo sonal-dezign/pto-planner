@@ -1,6 +1,6 @@
 # PTO planner
 
-Plan your time off from **November 2026 through December 2027**. The planner shows US holidays, points out the days that turn into long breaks, and lets you sketch a few versions of your plan.
+Plan your time off from **December 2026 through December 2027**. The planner shows US holidays, points out the days that turn into long breaks, and lets you sketch a few versions of your plan.
 
 **Try it:** https://sonal-dezign.github.io/pto-planner/
 
@@ -32,7 +32,7 @@ There are no accounts, no tracking and no server. Your plans are saved in your b
 Open `index.html` and change these lines near the top of the script:
 
 ```js
-const START_Y = 2026, START_M = 10;   // November 2026 (months are 0-based, so 10 = November)
+const START_Y = 2026, START_M = 11;   // December 2026 (months are 0-based, so 11 = December)
 const END_Y   = 2027, END_M   = 11;   // December 2027
 ```
 
