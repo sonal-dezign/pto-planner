@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PTO planner · Nov 2026 – Dec 2027</title>
+<title>PTO planner · Dec 2026 – Dec 2027</title>
 <meta name="description" content="Plan your PTO around US holidays, find the days that turn into long weekends, and sketch a few versions of your plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -182,7 +182,7 @@ fieldset legend{font-weight:590;color:var(--ink);padding:0;margin-bottom:4px}
 label.check{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:var(--muted);cursor:pointer}
 #clearCycle{margin-left:23px;padding-top:8px}
 label.check b{color:var(--ink);font-weight:590}
-label.check input{margin:2px 0 0;width:13px;height:13px;flex:none;accent-color:var(--c6)}
+label.check input{margin:2px 0 0;width:13px;height:13px;flex:none;accent-color:var(--focus)}
 label.check b{font-size:13px}
 .dlg-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
 #setup .dlg-actions{margin-top:4px;padding-top:16px;border-top:1px solid var(--line)}
@@ -215,10 +215,17 @@ label.check b{font-size:13px}
   body.has-mbar{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
   body.has-mbar .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 }
+#settingsBtn .gear{display:none;width:18px;height:18px}
 @media (max-width:600px){
   header.top{position:relative}
   header.top .controls{position:absolute;top:0;right:0}
-  header.top h1{padding-right:96px}
+  header.top h1{padding-right:48px}
+  #settingsBtn{width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+  #settingsBtn .gear{display:block}
+  #settingsBtn .lbl{display:none}
+  .mode{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .mode::-webkit-scrollbar{display:none}
+  .mode button{flex:none;white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 </style>
@@ -232,7 +239,7 @@ label.check b{font-size:13px}
       <p class="range" id="rangeLbl"></p>
     </div>
     <div class="controls">
-      <button class="btn" id="settingsBtn" type="button">Settings</button>
+      <button class="btn" id="settingsBtn" type="button" aria-label="Settings"><svg class="gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Settings</span></button>
     </div>
   </header>
 
@@ -281,7 +288,7 @@ label.check b{font-size:13px}
   "use strict";
 
   // ---- Planning window. Change these four numbers to roll the planner forward. Months are 0-based (11 = December). ----
-  const START_Y = 2026, START_M = 10;   // November 2026
+  const START_Y = 2026, START_M = 11;   // December 2026
   const END_Y   = 2027, END_M   = 11;   // December 2027
 
   const MAX_OPTIONS = 8;
