@@ -108,6 +108,9 @@ aside.panel{position:sticky;top:calc(16px + env(safe-area-inset-top,0px));backgr
 .name-row .pen{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:0;background:transparent;border-radius:6px;padding:0;color:var(--muted)}
 .name-row .pen:hover{background:var(--raise);color:var(--ink)}
 .name-row .pen svg{width:14px;height:14px}
+.name-row .pgear{display:none}
+.name-row .pgear svg{display:block;width:16px;height:16px}
+@media (max-width:960px){.name-row .pgear{display:inline-flex}}
 .tab input.tab-edit{width:120px;height:22px;border:1px solid var(--focus);border-radius:5px;background:var(--raise);color:var(--ink);padding:0 6px;font-weight:510}
 .yrbox{margin-bottom:14px}
 .yrbox + .yrbox{border-top:1px solid var(--line);padding-top:14px}
@@ -805,7 +808,7 @@ label.check b{font-size:13px}
     inp.setAttribute("aria-label","Plan name"); inp.maxLength=40; inp.placeholder="e.g. Beach week, Joe’s wedding"; inp.value=o.name;
     inp.title="Click to rename";
     inp.oninput=()=>{ o.name=inp.value; save(); renderTabs(); };
-    const pen=el("button","pen"); pen.type="button"; pen.title="Rename"; pen.setAttribute("aria-label","Rename plan"); pen.innerHTML='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.5l2 2L5 13H3v-2z"/><path d="M10 4l2 2"/></svg>'; pen.onclick=()=>{ inp.focus(); inp.select(); };
+    const pen=el("button","pen pgear"); pen.type="button"; pen.title="Settings"; pen.setAttribute("aria-label","Settings"); pen.innerHTML=document.querySelector("#settingsBtn .gear").outerHTML; pen.onclick=openSetup;
     nr.append(el("span","sw"), inp, pen); p.appendChild(nr);
 
     YEARS.forEach(y=>{
