@@ -236,7 +236,7 @@ label.check b{font-size:13px}
   .mode button{flex:none;white-space:nowrap}
 }
 @media (max-width:600px){
-  dialog{margin:auto 0 0;width:100%;max-width:100%;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;border-bottom:0;padding:12px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+  dialog{margin:auto 0 var(--kb,0px);width:100%;max-width:100%;max-height:88vh;max-height:calc(var(--vvh,88dvh) * .92);overflow:auto;border-radius:16px 16px 0 0;border-bottom:0;padding:12px 20px calc(20px + env(safe-area-inset-bottom,0px))}
   dialog::before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:var(--hair-strong);margin:0 auto 16px}
   dialog[open]{animation:sheet-up .28s cubic-bezier(.165,.84,.44,1)}
   .dlg-actions .btn{flex:1;height:44px;font-size:14px}
@@ -997,6 +997,7 @@ label.check b{font-size:13px}
     $("sAbr").value=abrB();
     $("clearCycle").hidden = !state.period.length;
     if(typeof dlg.showModal==="function") dlg.showModal(); else dlg.setAttribute("open","");
+    if(matchMedia("(pointer: coarse)").matches){ dlg.tabIndex=-1; dlg.focus({preventScroll:true}); }
   }
   dlg.addEventListener("close", ()=>{
     const n=id=>{ const v=parseInt($(id).value,10); return isNaN(v)?0:Math.max(0,Math.min(99,v)); };
@@ -1007,6 +1008,12 @@ label.check b{font-size:13px}
     if(!state.settings.period && state.mode==="per") state.mode="pto";
     state.setupDone=true; save(); render();
   });
+  // Keep bottom sheets above the on-screen keyboard (iOS doesn't resize the layout viewport).
+  if(window.visualViewport){
+    const vv=window.visualViewport, root=document.documentElement;
+    const fit=()=>{ const kb=Math.max(0, window.innerHeight - vv.height - vv.offsetTop); root.style.setProperty("--kb", kb+"px"); root.style.setProperty("--vvh", vv.height+"px"); };
+    vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); fit();
+  }
   $("settingsBtn").onclick=openSetup;
   $("tabs").addEventListener("dblclick", e=>{ const b=e.target.closest(".tab[data-id]"); if(!b || e.target.closest("input")) return; const o=state.options.find(x=>x.id===b.dataset.id); if(o){ e.preventDefault(); renameInTab(o, b); } });
   // Close dialogs from script: some sandboxed viewers block form submission, including method="dialog".
