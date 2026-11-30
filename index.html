@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PTO planner · Dec 2026 – Dec 2027</title>
+<title>PTO planner · Nov 2026 – Dec 2027</title>
 <meta name="description" content="Plan your PTO around US holidays, find the days that turn into long weekends, and sketch a few versions of your plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
   --bg:#08090a; --panel:#0f1011; --tint:#141516; --card:#191a1b; --pop:#1c1c1f; --raise:#232326; --raise-h:#28282c;
   --ink:#f7f8f8; --ink2:#d0d6e0; --muted:#8a8f98; --faint:#62666d;
   --line:#202122; --line-row:#18191a; --border:#23252a; --hair:#ffffff0d; --hair-strong:#ffffff14; --translucent:#ffffff0d;
-  --weekend:#141516; --hol-bg:#f0bf001f; --hol-ink:#f0bf00; --office:#f28fd0; --focus:#5e69d1; --on-c:#08090a;
+  --weekend:#141516; --ring:#ffffff; --hol-bg:#f0bf001f; --hol-ink:#f0bf00; --office:#f28fd0; --focus:#5e69d1; --on-c:#08090a;
   --c0:#7170ff; --c1:#00b8cc; --c2:#fc7840; --c3:#27a644; --c4:#f0bf00; --c5:#6eaeff; --c6:#eb5757; --c7:#5e6ad2;
   --ease:cubic-bezier(.25,.46,.45,.94);
 }
@@ -23,7 +23,7 @@
   --bg:#f5f6f7; --panel:#ffffff; --tint:#f2f3f5; --card:#fafafb; --pop:#ffffff; --raise:#f0f1f3; --raise-h:#e7e8eb;
   --ink:#0f1011; --ink2:#363a41; --muted:#6b6f76; --faint:#9a9ea6;
   --line:#e6e6e9; --line-row:#efeff1; --border:#d6d7db; --hair:#00000012; --hair-strong:#0000001a; --translucent:#0000000a;
-  --weekend:#f1f2f4; --hol-bg:#f0bf0026; --hol-ink:#9a6f00; --office:#d23f97;
+  --weekend:#f1f2f4; --ring:#0f1011; --hol-bg:#f0bf0026; --hol-ink:#9a6f00; --office:#d23f97;
   --c0:#5f5ef0; --c1:#0096a8; --c2:#e8612a; --c3:#1f9139; --c4:#d9a800; --c5:#3d8fef; --c6:#d93f3f; --c7:#4b56c4;
 }
 html{background:var(--bg)}
@@ -42,7 +42,7 @@ h1{font-weight:590;font-size:32px;line-height:1.125;letter-spacing:-.022em;color
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 
 .plans{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-.tabs{display:flex;flex-wrap:wrap;gap:16px 4px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.tabs{display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px}
 .tab{display:flex;align-items:center;gap:8px;height:28px;border:0;background:transparent;border-radius:8px;padding:0 10px;font-weight:510;color:var(--muted);transition:background-color .1s var(--ease),color .1s var(--ease)}
 .tab:hover{background:var(--translucent);color:var(--ink)}
 .tab .sw{width:8px;height:8px;border-radius:50%;background:var(--c)}
@@ -84,6 +84,7 @@ h1{font-weight:590;font-size:32px;line-height:1.125;letter-spacing:-.022em;color
 .day.flt,.day.flt:hover:not(:disabled){background:color-mix(in srgb,var(--c) 18%,transparent);box-shadow:inset 0 0 0 1.5px var(--c);color:var(--ink);font-weight:590}
 .day.pto::before,.day.flt::before{display:none}
 .day.abr,.day.abr:hover:not(:disabled){background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 50%,transparent) 0 1.5px,transparent 1.5px 5px);color:var(--ink);font-weight:590}
+.day.pto.smart,.day.pto.smart:hover:not(:disabled){border:1.5px dashed var(--ring);padding:2px;background-clip:content-box}
 .day.elig{outline:1.5px dashed color-mix(in srgb,var(--c) 85%,transparent);outline-offset:-3px}
 .day .ofb{position:absolute;bottom:3px;left:20%;right:20%;height:3px;border-radius:2px;background:var(--c);box-shadow:0 0 0 1.5px var(--panel);pointer-events:none}
 .day.pto .ofb{background:var(--on-c);box-shadow:none}
@@ -151,10 +152,10 @@ table.cmp td:first-child{display:flex;align-items:center;gap:8px;color:var(--ink
 table.cmp .sw{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
 table.cmp tr.best td{font-weight:590;color:var(--ink)}
 
-.legend{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:12px;color:var(--muted);margin:0 0 16px}
+.legend{display:flex;flex-wrap:wrap;gap:14px 14px;align-items:center;font-size:12px;color:var(--muted);margin:0 0 16px}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend i{width:16px;height:16px;border-radius:4px;display:inline-block;position:relative;flex:none}
-.legend .tg{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.legend .tg{flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap}
 .hint{font-size:13px;color:var(--muted);margin:0 0 14px;max-width:84ch}
 .hint b{color:var(--ink2);font-weight:590}
 footer.foot{max-width:1240px;margin:0 auto;padding:8px 24px 40px;font-size:12px;color:var(--faint)}
@@ -260,7 +261,7 @@ label.check b{font-size:13px}
   "use strict";
 
   // ---- Planning window. Change these four numbers to roll the planner forward. Months are 0-based (11 = December). ----
-  const START_Y = 2026, START_M = 11;   // December 2026
+  const START_Y = 2026, START_M = 10;   // November 2026
   const END_Y   = 2027, END_M   = 11;   // December 2027
 
   const MAX_OPTIONS = 8;
@@ -284,7 +285,7 @@ label.check b{font-size:13px}
   const TODAY = isoD(now);
   const FROM = TODAY > RANGE_START ? TODAY : RANGE_START;
   const inRange = k=>k>=FROM && k<=RANGE_END;
-  function yearLabel(y){ return (y===START_Y && START_M>0) ? SHORT[START_M]+" "+y : String(y); }
+  function yearLabel(y){ return (y===START_Y && START_M>0) ? "Rest of "+y : String(y); }
 
   // ---- US federal holidays (with weekend → observed weekday) ----
   function nth(y,m,wd,n){ const f=new Date(y,m,1).getDay(); return 1+((wd-f+7)%7)+(n-1)*7; }
@@ -435,6 +436,18 @@ label.check b{font-size:13px}
     });
     return out;
   }
+  // Days off that sit on a smart-pick spot (the day that turns a holiday into a 4-day weekend).
+  function smartDays(o){
+    const hols=allHols(), taken=new Set(o.days), out=new Set();
+    hols.forEach(h=>{
+      if(!inRange(h) || isWeekend(parse(h))) return;
+      const shift={1:-3, 5:-1, 4:1, 2:-1}[parse(h).getDay()];
+      if(shift==null) return;
+      const k=addDays(h,shift);
+      if(taken.has(k) && !hols.has(k)) out.add(k);
+    });
+    return out;
+  }
   function leftBy(o){
     const s=stats(o), pl={}, fl={};
     YEARS.forEach(y=>{ pl[y]=Math.max(0, ptoB(y)-s.usedBy[y]); fl[y]=Math.max(0, fltB(y)-s.floatsBy[y]); });
@@ -469,6 +482,13 @@ label.check b{font-size:13px}
   function autoPlan(o){
     const before=stats(o); let added=0;
     const fitsBudget=(gap,pl,fl)=>{ const need={}; gap.forEach(d=>{ const y=yOf(d); need[y]=(need[y]||0)+1; }); return Object.keys(need).every(y=>(pl[y]||0)+(fl[y]||0) >= need[y]); };
+    // First take every smart pick that fits: one day that turns a holiday into a 4-day weekend.
+    for(let i=0; i<40; i++){
+      const {pl, fl} = leftBy(o);
+      const pick = smartPicks(o).find(x=>fitsBudget([x.day],pl,fl));
+      if(!pick) break;
+      applyGap(o, [pick.day]); added++;
+    }
     for(let i=0; i<80; i++){
       const {pl, fl} = leftBy(o);
       const taken=[...o.days, ...o.floats].filter(inRange).map(d=>parse(d).getTime());
@@ -575,7 +595,6 @@ label.check b{font-size:13px}
       t.appendChild(b);
     });
     if(state.options.length < MAX_OPTIONS){ const a=el("button","tab add","+ Add option"); a.type="button"; a.onclick=addOption; t.appendChild(a); }
-    nav.appendChild(el("span","spacer"));
     if(state.view==="single"){
       const m=el("div","mode"); m.setAttribute("role","group"); m.setAttribute("aria-label","What clicking marks");
       const modes=[["pto","Days off"],["office","Office days"]];
@@ -609,6 +628,7 @@ label.check b{font-size:13px}
     const abrSet=new Set(abroadOn()? opt.abroad : []);
     const ptoSet=new Set(opt.days), fltSet=new Set(opt.floats), offSet=new Set(opt.office), perSet=new Set(state.period);
     const optSets=state.options.map(o=>({o, s:new Set(o.days), f:new Set(o.floats)}));
+    const smartSet = compare ? new Set() : smartDays(opt);
     const picks = (!compare && mode==="pto" && !state.hidePicks) ? new Set(smartPicks(opt).map(x=>x.day)) : new Set();
     const main=$("main");
     main.classList.toggle("editing-hol", mode==="hol" && !compare);
@@ -652,7 +672,7 @@ label.check b{font-size:13px}
           }
           b.disabled=true;
         } else {
-          if(ptoSet.has(k) && work){ b.classList.add("pto"); label+=", PTO"; }
+          if(ptoSet.has(k) && work){ b.classList.add("pto"); label+=", PTO"; if(smartSet.has(k)){ b.classList.add("smart"); label+=", smart day off"; if(!b.title) b.title="Smart day off: makes a 4-day weekend"; } }
           else if(fltSet.has(k) && work){ b.classList.add("flt"); label+=", floating holiday"; }
           else if(abrSet.has(k) && work){ b.classList.add("abr"); label+=", working abroad"; if(!b.title) b.title="Working abroad"; }
           if(mode==="pto"){
@@ -693,6 +713,7 @@ label.check b{font-size:13px}
     const lg=$("legend"); lg.innerHTML="";
     const item=(style,text,title)=>{ const s=el("span"); const i=el("i"); i.setAttribute("style",style); s.append(i, document.createTextNode(text)); if(title) s.title=title; lg.appendChild(s); return i; };
     item("background:"+(compare?"var(--line)":C),"Day off");
+    if(!compare) item("background:"+C+";background-clip:content-box;padding:2px;border:1.5px dashed var(--ring)","Smart day off");
     if(fl) item("background:color-mix(in srgb,"+C+" 18%,transparent);box-shadow:inset 0 0 0 2px "+C,"Floating holiday","An extra paid day off you choose yourself, on top of PTO");
     if(!compare && !state.hidePicks) item("outline:1.5px dashed "+C+";outline-offset:-3px","Smart pick");
     { const hi=item(compare? "background:var(--tint)" : "background:color-mix(in srgb,"+C+" 11%,transparent)","Holiday"); const hd=el("b"); hd.setAttribute("style","position:absolute;bottom:3px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:"+(compare?"var(--muted)":C)); hi.appendChild(hd); }
@@ -762,7 +783,7 @@ label.check b{font-size:13px}
       const used=el("p","used"); used.append(el("b",null,String(u)), document.createTextNode(bud? "of "+bud+" days off used" : (u===1?"day off used":"days off used")));
       box.appendChild(used);
       if(bud){ const bar=el("div","bar"+(over?" over":"")), sp=el("span"); sp.style.width=Math.min(100,u/bud*100)+"%"; bar.appendChild(sp); box.appendChild(bar); }
-      let note = bud ? (u>bud ? plural(u-bud,"day")+" over" : plural(bud-u,"day")+" left") : (u? "Add your days in Settings" : "No days set for this year");
+      let note = bud ? (u>bud ? plural(u-bud,"day")+" over" : plural(bud-u,"day")+" left") : (u? "You have 0 days off set for this year. Add them in Settings." : "No days off set for this year");
       if(fm) note += " · "+f+" of "+fm+" floating "+(fm===1?"holiday":"holidays");
       let abNote=null;
       if(abroadOn()){ const an=o.abroad.filter(d=>yOf(d)===y && inRange(d) && !isWeekend(parse(d)) && !allHols().has(d)).length; abNote=el("p","note"+(an>abrB()?" warn":""), an+" of "+abrB()+" work abroad days"+(an>abrB()? " ("+(an-abrB())+" over)":"")); }
@@ -770,7 +791,7 @@ label.check b{font-size:13px}
       if(abNote){ abNote.style.marginTop="2px"; box.appendChild(abNote); }
       p.appendChild(box);
     });
-    const ap=el("button","btn primary wide","Auto-plan my days"); ap.type="button";
+    const ap=el("button","btn primary wide","Auto-plan my PTOs"); ap.type="button";
     ap.title="Places your remaining PTO on the days that create the longest breaks";
     ap.onclick=()=>autoPlan(o); p.appendChild(ap);
 
@@ -908,7 +929,7 @@ label.check b{font-size:13px}
   const dlg=$("setup");
   const [YA, YB] = [YEARS[0], YEARS[YEARS.length-1]];
   function openSetup(){
-    $("lPtoA").textContent = (YA===START_Y && START_M>0) ? "Left in "+yearLabel(YA) : String(YA);
+    $("lPtoA").textContent = (YA===START_Y && START_M>0) ? "Left in "+YA : String(YA);
     $("lPtoB").textContent = String(YB);
     $("sPtoA").value=ptoB(YA); $("sPtoB").value=ptoB(YB);
     $("sPer").checked=periodOn();
