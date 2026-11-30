@@ -907,7 +907,7 @@ label.check b{font-size:13px}
     const s=stats(o);
     if(!s.breaks.length){ toast("Mark some days off first."); return; }
     const url=location.href.split("#")[0]+"#plan="+b64e(JSON.stringify({n:o.name, d:o.days, f:o.floats, a:o.abroad}));
-    const done=()=>toast("Link copied. Anyone who opens it gets this plan as a new option.");
+    const done=()=>toast("Link copied. Anyone who opens it gets this plan as a new option."+(state.period.length? " Your cycle days aren’t included.":""));
     if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, ()=>toast("Copy this link:", url));
     else toast("Copy this link:", url);
   }
