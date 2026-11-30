@@ -108,8 +108,9 @@ aside.panel{position:sticky;top:calc(16px + env(safe-area-inset-top,0px));backgr
 .name-row .pen svg{width:14px;height:14px}
 .tab input.tab-edit{width:120px;height:22px;border:1px solid var(--focus);border-radius:5px;background:var(--raise);color:var(--ink);padding:0 6px;font-weight:510}
 .yrbox{margin-bottom:14px}
+.yrbox + .yrbox{border-top:1px solid var(--line);padding-top:14px}
 .yr-h{font-size:12px;font-weight:590;color:var(--ink2);margin:0 0 2px}
-.used{font-size:13px;color:var(--muted);margin:0 0 10px}
+.used{font-size:13px;color:var(--muted);margin:0 0 4px}
 .used b{font-size:24px;font-weight:590;letter-spacing:-.022em;color:var(--ink);margin-right:6px}
 .bar{height:4px;border-radius:99px;background:var(--raise);overflow:hidden;margin-bottom:10px}
 .bar span{display:block;height:100%;background:var(--c);border-radius:99px;transition:width .25s cubic-bezier(.165,.84,.44,1)}
@@ -783,7 +784,6 @@ label.check b{font-size:13px}
       box.appendChild(el("p","yr-h", yearLabel(y)));
       const used=el("p","used"); used.append(el("b",null,String(u)), document.createTextNode(bud? "of "+bud+" days off used" : (u===1?"day off used":"days off used")));
       box.appendChild(used);
-      if(bud){ const bar=el("div","bar"+(over?" over":"")), sp=el("span"); sp.style.width=Math.min(100,u/bud*100)+"%"; bar.appendChild(sp); box.appendChild(bar); }
       let note = bud ? (u>bud ? plural(u-bud,"day")+" over" : plural(bud-u,"day")+" left") : (u? "You have 0 days off set for this year. Add them in Settings." : "No days off set for this year");
       if(fm) note += " · "+f+" of "+fm+" floating "+(fm===1?"holiday":"holidays");
       let abNote=null;
