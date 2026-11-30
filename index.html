@@ -170,6 +170,7 @@ footer.foot{max-width:1240px;margin:0 auto;padding:8px 24px 40px;font-size:12px;
 dialog{background:var(--panel);color:var(--ink2);border:1px solid var(--hair-strong);border-radius:14px;padding:24px;width:calc(100% - 32px);max-width:440px;box-shadow:0 24px 64px #00000059}
 dialog::backdrop{background:#000000a0}
 dialog:focus,dialog:focus-visible{outline:none}
+body:has(dialog[open]) .mbar{display:none}
 dialog h2{font-size:18px;font-weight:590;color:var(--ink);margin:0;letter-spacing:-.015em}
 .dlg-sub{color:var(--muted);margin:4px 0 4px}
 .sec{padding:16px 0;border-top:1px solid var(--line)}
