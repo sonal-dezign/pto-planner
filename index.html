@@ -708,8 +708,8 @@ label.check b{font-size:13px}
       : mode==="office" ? "Click the weekdays you’ll be in the office. Office days don’t use PTO."
       : mode==="per" ? "Mark the days you expect your cycle, weekends included, so your trips don’t overlap with them. This shows on every option, doesn’t use PTO, and stays private on this device."
       : mode==="hol" ? "Click a weekday to turn it into a company holiday, or click a US holiday you don’t get off to make it a work day. This applies to every option."
-      : "Click a weekday to take it off, and click again to clear it."
-        +" US holidays are tinted and marked with a dot."+(state.hidePicks? "" : " Dashed outlines are smart picks: take that one day and a holiday weekend becomes a 4-day weekend.");
+      : "Click a weekday to take it off, and click again to clear it.";
+    if(matchMedia("(pointer: coarse)").matches) $("hint").textContent = $("hint").textContent.replace(/Click/g,"Tap").replace(/click/g,"tap");
 
     const C = compare ? "var(--muted)" : colorVar(opt);
     const lg=$("legend"); lg.innerHTML="";
