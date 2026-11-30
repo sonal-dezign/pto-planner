@@ -232,7 +232,12 @@ label.check b{font-size:13px}
   #settingsBtn{width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center}
   #settingsBtn .gear{display:block}
   #settingsBtn .lbl{display:none}
-  .mode-wrap{position:sticky;top:0;z-index:12;background:var(--bg);margin:0 -16px 20px;padding:8px 16px 12px}
+  .tabs{position:sticky;top:0;z-index:13;background:var(--bg);margin:0 -16px;padding:8px 16px 6px}
+  .plans{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .plans::-webkit-scrollbar{display:none}
+  .plans .tab{flex:none;white-space:nowrap}
+  .tab[data-id]{touch-action:pan-x}
+  .mode-wrap{position:sticky;top:var(--tabs-h,48px);z-index:12;background:var(--bg);margin:0 -16px 20px;padding:4px 16px 12px}
   .mode{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .mode::-webkit-scrollbar{display:none}
   .mode button{flex:none;white-space:nowrap}
@@ -863,6 +868,7 @@ label.check b{font-size:13px}
   function render(){
     holCache=null;
     renderTabs(); renderMonths(); renderPanel(); renderMbar();
+    document.documentElement.style.setProperty("--tabs-h", $("tabs").offsetHeight+"px");
   }
   function renderMbar(){
     const b=$("mbar"); if(!b) return;
